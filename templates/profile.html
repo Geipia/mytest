@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil</title>
+</head>
+<body>
+    <h2>Bienvenue! Vous êtes connecté.</h2>
+    <p>
+        {% if registration %}
+            Vous êtes inscrit pour le jeu du {{ next_monday }}.<br>
+        {% else %}
+            <a href="{{ url_for('register_game') }}">S'inscrire au jeu du {{ next_monday }}</a><br>
+        {% endif %}
+        <strong>{{ count }} inscrit(s) pour le jeu du {{ next_monday }}</strong>
+    </p>
+    <a href="{{ url_for('logout') }}">Se déconnecter</a>
+</body>
+</html>

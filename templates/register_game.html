@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription au jeu</title>
+</head>
+<body>
+    <h2>Inscription au jeu du {{ next_monday }}</h2>
+  <p><strong>{{ count }}/{{ max_players }} inscrits pour le jeu du {{ next_monday }}</strong></p>
+  {% if already %}
+    <p>Vous êtes déjà inscrit pour le jeu du {{ next_monday }}.</p>
+  {% elif count >= max_players %}
+    <p>Le nombre maximum de joueurs est atteint.</p>
+  {% else %}
+    <form method="post">
+      <button type="submit">S'inscrire gratuitement</button>
+    </form>
+  {% endif %}
+    <a href="{{ url_for('profile') }}">Retour au profil</a>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+</body>
+</html>
